@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Rida Nurfitri Annisa</title>
+    <style>
+      :root {
+        --bg: radial-gradient(circle at top, #0b1020, #020412);
+        --petal1: #ff5fa2;
+        --petal2: #ffd1e6;
+        --core: #ffd166;
+        --stem1: #2ecc71;
+        --stem2: #145a32;
+        --size: 520px;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--bg);
+        font-family: Inter, system-ui, Arial;
+        color: #fff;
+        overflow: hidden;
+      }
+
+      .scene {
+        width: 100%;
+        max-width: calc(var(--size));
+        height: calc(var(--size) + 280px);
+        display: grid;
+        place-items: center;
+        perspective: 1600px;
+      }
+
+      /* flower wrapper that rotates in 3D */
+      .flower-3d {
+        width: 60%;
+        height: 60%;
+        position: relative;
+        transform-style: preserve-3d;
+        transform: rotateX(18deg) rotateY(-8deg) translateZ(0);
+        animation: slow-rotate 10s ease-in-out infinite;
+        z-index: 2;
+      }
+
+      @keyframes slow-rotate {
+        0% {
+          transform: rotateX(14deg) rotateY(-10deg) rotateZ(0);
+        }
+        50% {
+          transform: rotateX(22deg) rotateY(10deg) rotateZ(8deg);
+        }
+        100% {
+          transform: rotateX(14deg) rotateY(-10deg) rotateZ(0);
+        }
+      }
+
+      /* petals */
+      .petal {
+        --w: 260px;
+        --h: 360px;
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: var(--w);
+        height: var(--h);
+        transform-origin: 50% 100% 0px;
+        border-radius: 60% 60% 25% 25% / 75% 75% 35% 35%;
+        background: linear-gradient(180deg, var(--petal1), var(--petal2));
+        box-shadow:
+          0 40px 80px rgba(0, 0, 0, 0.5),
+          inset 0 -18px 40px rgba(255, 255, 255, 0.12);
+        filter: drop-shadow(0 25px 40px rgba(255, 105, 180, 0.45));
+        transform-style: preserve-3d;
+        backface-visibility: hidden;
+        animation: shimmer 6s ease-in-out infinite;
+      }
+
+      @keyframes shimmer {
+        0%,
+        100% {
+          filter: drop-shadow(0 25px 40px rgba(255, 105, 180, 0.35));
+        }
+        50% {
+          filter: drop-shadow(0 35px 60px rgba(255, 160, 220, 0.6));
+        }
+      }
+
+      .petal::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 12%;
+        width: 10%;
+        height: 70%;
+        transform: translateX(-50%) rotate(-8deg);
+        background: rgba(255, 255, 255, 0.15);
+        border-radius: 50%;
+      }
+
+      .petal .inner {
+        position: absolute;
+        inset: 8% 8% 20% 8%;
+        border-radius: inherit;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.12),
+          rgba(255, 255, 255, 0.02)
+        );
+      }
+
+      /* center core */
+      .core {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%) translateZ(80px);
+        width: 28%;
+        height: 28%;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle at 35% 30%,
+          #fff6c8 0%,
+          var(--core) 40%,
+          #f2a84b 75%
+        );
+        box-shadow:
+          0 30px 60px rgba(0, 0, 0, 0.6),
+          inset 0 -10px 25px rgba(255, 255, 255, 0.18);
+        transform-style: preserve-3d;
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+        color: #5b3a1d;
+        letter-spacing: 2px;
+        text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+      }
+
+      /* stem */
+      .stem {
+        position: absolute;
+        top: calc(50% + 160px);
+        left: 50%;
+        transform: translateX(-50%);
+        width: 26px;
+        height: 360px;
+        border-radius: 20px;
+        background: linear-gradient(180deg, var(--stem1), var(--stem2));
+        box-shadow: 0 0 30px rgba(46, 204, 113, 0.6);
+        z-index: 1;
+        animation: sway 6s ease-in-out infinite;
+      }
+
+      @keyframes sway {
+        0%,
+        100% {
+          transform: translateX(-50%) rotateZ(0deg);
+        }
+        50% {
+          transform: translateX(-50%) rotateZ(2deg);
+        }
+      }
+
+      /* leaves */
+      .leaf {
+        position: absolute;
+        top: calc(50% + 300px);
+        width: 180px;
+        height: 90px;
+        background: radial-gradient(circle at left, #3cb371, #1e8449);
+        border-radius: 60% 40% 60% 40%;
+        box-shadow: 0 0 20px rgba(60, 179, 113, 0.6);
+        opacity: 0.95;
+        z-index: 1;
+      }
+
+      .leaf.left {
+        left: calc(50% - 180px);
+        transform: rotateZ(-25deg);
+      }
+
+      .leaf.right {
+        left: 50%;
+        transform: rotateZ(25deg);
+      }
+
+      /* ground shadow */
+      .ground-shadow {
+        position: absolute;
+        left: 50%;
+        top: calc(50% + 520px);
+        transform: translateX(-50%);
+        width: 60%;
+        height: 80px;
+        border-radius: 50%;
+        filter: blur(25px);
+        background: linear-gradient(
+          0deg,
+          rgba(0, 0, 0, 0.55),
+          rgba(0, 0, 0, 0.15)
+        );
+        opacity: 0.9;
+      }
+
+      /* responsiveness */
+      @media (max-width: 620px) {
+        :root {
+          --size: 360px;
+        }
+        .flower-3d {
+          width: 80%;
+          height: 80%;
+        }
+        .petal {
+          --w: 180px;
+          --h: 260px;
+        }
+        .stem {
+          height: 260px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="scene" aria-label="Bunga 3D">
+      <div class="flower-3d" id="flower">
+        <!-- Outer layer: 8 petals -->
+        <div
+          class="petal"
+          style="
+            transform: translate(-50%, -100%) rotateZ(0deg) rotateX(14deg)
+              translateZ(20px) translateY(-20px);
+            width: 300px;
+            height: 380px;
+          "
+        >
+          <div class="inner"></div>
+        </div>
+        <div
+          class="petal"
+          style="
+            transform: translate(-50%, -100%) rotateZ(45deg) rotateX(14deg)
+              translateZ(14px) translateY(-16px);
+            width: 300px;
+            height: 380px;
+          "
+        >
+          <div class="inner"></div>
+        </div>
+        <div
+          class="petal"
+          style="
+            transform: translate(-50%, -100%) rotateZ(90deg) rotateX(14deg)
+              translateZ(20px) translateY(-20px);
+            width: 300px;
+            height: 380px;
+          "
+        >
+          <div class="inner"></div>
+        </div>
+        <div
+          class="petal"
+          style="
+            transform: translate(-50%, -100%) rotateZ(135deg) rotateX(14deg)
+              translateZ(14px) translateY(-16px);
+            width: 300px;
+            height: 380px;
+          "
+        >
+          <div class="inner"></div>
+        </div>
+        <div
+          class="petal"
+          style="
+            transform: translate(-50%, -100%) rotateZ(180deg) rotateX(14deg)
+              translateZ(20px) translateY(-20px);
+            width: 300px;
+            height: 380px;
+          "
+        >
+          <div class="inner"></div>
+        </div>
+        <div
+          class="petal"
+          style="
+            transform: translate(-50%, -100%) rotateZ(225deg) rotateX(14deg)
+              translateZ(14px) translateY(-16px);
+            width: 300px;
+            height: 380px;
+          "
+        >
+          <div class="inner"></div>
+        </div>
+        <div
+          class="petal"
+          style="
+            transform: translate(-50%, -100%) rotateZ(270deg) rotateX(14deg)
+              translateZ(20px) translateY(-20px);
+            width: 300px;
+            height: 380px;
+          "
+        >
+          <div class="inner"></div>
+        </div>
+        <div
+          class="petal"
+          style="
+            transform: translate(-50%, -100%) rotateZ(315deg) rotateX(14deg)
+              translateZ(14px) translateY(-16px);
+            width: 300px;
+            height: 380px;
+          "
+        >
+          <div class="inner"></div>
+        </div>
+
+        <!-- Inner layer -->
+        <div
+          class="petal"
+          style="
+            width: 220px;
+            height: 300px;
+            background: linear-gradient(180deg, #ff4380, #ffb6d1);
+            transform: translate(-50%, -100%) rotateZ(30deg) rotateX(40deg)
+              translateZ(70px);
+          "
+        >
+          <div class="inner"></div>
+        </div>
+        <div
+          class="petal"
+          style="
+            width: 220px;
+            height: 300px;
+            background: linear-gradient(180deg, #ff4380, #ffc6dd);
+            transform: translate(-50%, -100%) rotateZ(90deg) rotateX(40deg)
+              translateZ(66px);
+          "
+        >
+          <div class="inner"></div>
+        </div>
+        <div
+          class="petal"
+          style="
+            width: 220px;
+            height: 300px;
+            background: linear-gradient(180deg, #ff6aa3, #ffd6e8);
+            transform: translate(-50%, -100%) rotateZ(150deg) rotateX(40deg)
+              translateZ(70px);
+          "
+        >
+          <div class="inner"></div>
+        </div>
+        <div
+          class="petal"
+          style="
+            width: 220px;
+            height: 300px;
+            background: linear-gradient(180deg, #ff6aa3, #ffc6e0);
+            transform: translate(-50%, -100%) rotateZ(210deg) rotateX(40deg)
+              translateZ(66px);
+          "
+        >
+          <div class="inner"></div>
+        </div>
+        <div
+          class="petal"
+          style="
+            width: 220px;
+            height: 300px;
+            background: linear-gradient(180deg, #ff6aa3, #ffd6e8);
+            transform: translate(-50%, -100%) rotateZ(270deg) rotateX(40deg)
+              translateZ(70px);
+          "
+        >
+          <div class="inner"></div>
+        </div>
+        <div
+          class="petal"
+          style="
+            width: 220px;
+            height: 300px;
+            background: linear-gradient(180deg, #ff4b92, #ffcbe0);
+            transform: translate(-50%, -100%) rotateZ(330deg) rotateX(40deg)
+              translateZ(66px);
+          "
+        >
+          <div class="inner"></div>
+        </div>
+
+        <!-- center -->
+        <div class="core">I ♥ U</div>
+
+        <!-- stem + leaves -->
+        <div class="stem"></div>
+        <div class="leaf left"></div>
+        <div class="leaf right"></div>
+
+        <!-- ground shadow -->
+        <div class="ground-shadow" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <script>
+      // gentle independent petal motion
+      (function () {
+        const petals = document.querySelectorAll(".petal");
+        petals.forEach((p, i) => {
+          const delay = (i % 4) * 180;
+          p.animate(
+            [
+              { transform: p.style.transform + " scale(1)" },
+              { transform: p.style.transform + " scale(1.04)" },
+              { transform: p.style.transform + " scale(1)" },
+            ],
+            {
+              duration: 5000 + i * 120,
+              iterations: Infinity,
+              easing: "ease-in-out",
+              delay,
+            },
+          );
+        });
+      })();
+    </script>
+    <!-- Love floating hearts -->
+    <div class="hearts">
+      <span class="heart">❤</span>
+      <span class="heart">❤</span>
+      <span class="heart">❤</span>
+      <span class="heart">❤</span>
+      <span class="heart">❤</span>
+      <span class="heart">❤</span>
+    </div>
+
+    <style>
+      .hearts {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+      }
+
+      .heart {
+        position: absolute;
+        bottom: -40px;
+        font-size: 32px;
+        color: rgba(255, 80, 130, 0.9);
+        text-shadow: 0 0 15px rgba(255, 120, 180, 0.8);
+        animation: floatUp 8s linear infinite;
+      }
+
+      .heart:nth-child(1) {
+        left: 10%;
+        animation-delay: 0s;
+        font-size: 24px;
+      }
+      .heart:nth-child(2) {
+        left: 25%;
+        animation-delay: 2s;
+        font-size: 34px;
+      }
+      .heart:nth-child(3) {
+        left: 45%;
+        animation-delay: 4s;
+        font-size: 28px;
+      }
+      .heart:nth-child(4) {
+        left: 65%;
+        animation-delay: 1s;
+        font-size: 38px;
+      }
+      .heart:nth-child(5) {
+        left: 80%;
+        animation-delay: 3s;
+        font-size: 26px;
+      }
+      .heart:nth-child(6) {
+        left: 90%;
+        animation-delay: 5s;
+        font-size: 32px;
+      }
+
+      @keyframes floatUp {
+        0% {
+          transform: translateY(0) scale(1);
+          opacity: 0;
+        }
+        10% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-110vh) scale(1.4);
+          opacity: 0;
+        }
+      }
+    </style>
+  </body>
+</html>
